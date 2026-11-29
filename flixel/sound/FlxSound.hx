@@ -196,12 +196,14 @@ class FlxSound extends FlxBasic
 	
 	public function addFilter(filter:AudioFilter)
 	{
-		_source.addFilter(filter);
+		if (_source != null)
+			_source.addFilter(filter);
 	}
 	
 	public function removeFilter(filter:AudioFilter):Void
 	{
-		_source.removeFilter(filter);
+		if (_source != null)
+			_source.removeFilter(filter);
 	}
 	
 	override public function destroy():Void
