@@ -29,6 +29,7 @@ import flixel.math.FlxMath;
 #elseif FLX_JOYSTICK_API
 import flixel.math.FlxPoint;
 #end
+import lime.system.PowerInfo;
 
 @:allow(flixel.input.gamepad)
 class FlxGamepad implements IFlxDestroyable
@@ -893,6 +894,14 @@ class FlxGamepad implements IFlxDestroyable
 	public function getMappedInput(id:FlxGamepadInputID):FlxGamepadMappedInput
 	{
 		return mapping.getMappedInput(id);
+	}
+	
+	/**
+	 * Retrives the power info.
+	 */
+	public function getPowerInfo():PowerInfo
+	{
+		return _device != null ? _device.getPowerInfo() : null;
 	}
 	
 	/**
