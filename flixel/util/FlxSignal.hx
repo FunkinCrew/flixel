@@ -292,12 +292,20 @@ private class Macro
 		return macro
 		{
 			processingListeners = true;
-			for (handler in handlers)
+			if (handlers != null)
 			{
-				handler.listener($a{exprs});
-				
-				if (handler.dispatchOnce)
-					removeHandler(handler);
+				for (handler in handlers)
+				{
+					if (handler == null)
+					{
+						handlers.remove(handler);
+						continue;
+					}
+					handler.listener($a{exprs});
+					
+					if (handler.dispatchOnce)
+						removeHandler(handler);
+				}
 			}
 			
 			processingListeners = false;
