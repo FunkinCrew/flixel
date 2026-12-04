@@ -506,6 +506,7 @@ class FlxSound extends FlxBasic
 	 * Call after adjusting the volume to update the sound's settings.
 	 */
 	@:allow(flixel.sound.FlxSoundGroup)
+	@:allow(flixel.system.frontEnds.SoundFrontEnd)
 	function updateVolume():Void
 	{
 		if (_source != null)

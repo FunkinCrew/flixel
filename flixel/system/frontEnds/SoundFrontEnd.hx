@@ -31,7 +31,9 @@ class SoundFrontEnd
 	
 	public function set_muted(v:Bool):Bool
 	{
-		return muted = #if mobile false #else v #end;
+		muted = #if mobile false #else v #end;
+		updateSoundsVolume();
+		return muted;
 	}
 	
 	/**
@@ -465,11 +467,30 @@ class SoundFrontEnd
 	}
 	#end
 	
+	/**
+	 * Updates the volume of all loaded sounds.
+	 */
+	function updateSoundsVolume():Void
+	{
+		if (music != null && music.exists)
+			music.updateVolume();
+		
+		if (list != null)
+		{
+			for (sound in list.members)
+			{
+				if (sound != null && sound.exists)
+					sound.updateVolume();
+			}
+		}
+	}
+
 	@:haxe.warning("-WDeprecated")
 	function set_volume(Volume:Float):Float
 	{
 		#if mobile Volume = 1; #end
 		volume = FlxMath.bound(Volume, 0, 1);
+		updateSoundsVolume();
 		
 		if (volumeHandler != null)
 		{
