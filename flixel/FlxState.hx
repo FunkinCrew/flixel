@@ -82,6 +82,13 @@ class FlxState extends FlxContainer
 	public var subStateClosed(get, never):FlxTypedSignal<FlxSubState->Void>;
 	
 	/**
+	 * Wether switching into this state should await for the next frame to be ready.
+	 *
+	 * Has effect only on BGFX as it makes the main thread waits for the render thread to finish the next frame.
+	 */
+	public var awaitForPresentOnSwitch:Bool = true;
+	
+	/**
 	 * Internal variables for lazily creating `subStateOpened` and `subStateClosed` signals when needed.
 	 */
 	@:noCompletion
@@ -159,6 +166,9 @@ class FlxState extends FlxContainer
 			{
 				subState._created = true;
 				subState.create();
+				
+				if (subState.awaitForPresentOnSwitch)
+					FlxG.stage.context3D?.awaitForPresent();
 			}
 			if (subState.openCallback != null)
 				subState.openCallback();
