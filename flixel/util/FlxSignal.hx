@@ -191,12 +191,16 @@ private class FlxBaseSignal<T> implements IFlxSignal<T>
 	
 	function getHandler(listener:T):FlxSignalHandler<T>
 	{
-		for (handler in handlers)
+		if (handlers != null)
 		{
-			if (#if neko // simply comparing the functions doesn't do the trick on neko
-				Reflect.compareMethods(handler.listener, listener) #else handler.listener == listener #end)
+			for (handler in handlers)
 			{
-				return handler; // Listener was already registered.
+				if (handler == null)
+					if (#if neko // simply comparing the functions doesn't do the trick on neko
+						Reflect.compareMethods(handler.listener, listener) #else handler.listener == listener #end)
+					{
+						return handler; // Listener was already registered.
+					}
 			}
 		}
 		return null; // Listener not yet registered.
