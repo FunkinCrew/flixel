@@ -1016,6 +1016,8 @@ class FlxTypedSpriteGroup<T:FlxSprite> extends FlxSprite implements IFlxGroupabl
 	
 	inline function get_members():Array<T>
 	{
+		if (group == null)
+			return [];
 		return group.members;
 	}
 	
