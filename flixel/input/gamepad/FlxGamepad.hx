@@ -910,12 +910,14 @@ class FlxGamepad implements IFlxDestroyable
 	 * @param	lowFrequency  The intensity of the low frequency (left) rumble motor
 	 * @param	highFrequency The intensity of the high frequency (right) rumble motor
 	 * @param	duration      The length of the rumble effect in milliseconds
+	 * @return	Whether it was successful or not
 	 */
-	public function rumble(lowFrequency:Float, highFrequency:Float, duration:Int):Void
+	public function rumble(lowFrequency:Float, highFrequency:Float, duration:Int):Bool
 	{
 		#if FLX_GAMEINPUT_API
-		if (_device != null)
-			_device.rumble(lowFrequency, highFrequency, duration);
+		return _device != null && _device.rumble(lowFrequency, highFrequency, duration);
+		#else
+		return false;
 		#end
 	}
 	
@@ -925,12 +927,14 @@ class FlxGamepad implements IFlxDestroyable
 	 * @param	lowFrequency  The intensity of the left trigger rumble motor
 	 * @param	highFrequency The intensity of the right trigger rumble motor
 	 * @param	duration      The length of the rumble effect in milliseconds
+	 * @return	Whether it was successful or not
 	 */
-	public function rumbleTriggers(lowFrequency:Float, highFrequency:Float, duration:Int):Void
+	public function rumbleTriggers(lowFrequency:Float, highFrequency:Float, duration:Int):Bool
 	{
 		#if FLX_GAMEINPUT_API
-		if (_device != null)
-			_device.rumbleTriggers(lowFrequency, highFrequency, duration);
+		return _device != null && _device.rumbleTriggers(lowFrequency, highFrequency, duration);
+		#else
+		return false;
 		#end
 	}
 	
@@ -938,12 +942,14 @@ class FlxGamepad implements IFlxDestroyable
 	 * Update the LED color.
 	 * 
 	 * @param color The intensity of the color.
+	 * @return Whether it was successful or not
 	 */
-	public function setLED(color:FlxColor):Void
+	public function setLED(color:FlxColor):Bool
 	{
 		#if FLX_GAMEINPUT_API
-		if (_device != null)
-			_device.setLED(color.red, color.green, color.blue);
+		return _device != null && _device.setLED(color.red, color.green, color.blue);
+		#else
+		return false;
 		#end
 	}
 	
