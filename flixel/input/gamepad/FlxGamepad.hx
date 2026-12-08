@@ -905,6 +905,18 @@ class FlxGamepad implements IFlxDestroyable
 	}
 	
 	/**
+	 * Returns whether the gamepad supports rumble.
+	 */
+	public function hasRumble():Bool
+	{
+		#if FLX_GAMEINPUT_API
+		return _device != null && _device.hasRumble();
+		#else
+		return false;
+		#end
+	}
+	
+	/**
 	 * Start a rumble effect.
 	 *
 	 * @param	lowFrequency  The intensity of the low frequency (left) rumble motor
@@ -922,6 +934,18 @@ class FlxGamepad implements IFlxDestroyable
 	}
 	
 	/**
+	 * Returns whether the gamepad supports trigger rumble.
+	 */
+	public function hasRumbleTriggers():Bool
+	{
+		#if FLX_GAMEINPUT_API
+		return _device != null && _device.hasRumbleTriggers();
+		#else
+		return false;
+		#end
+	}
+	
+	/**
 	 * Start a trigger rumble effect.
 	 *
 	 * @param	lowFrequency  The intensity of the left trigger rumble motor
@@ -933,6 +957,18 @@ class FlxGamepad implements IFlxDestroyable
 	{
 		#if FLX_GAMEINPUT_API
 		return _device != null && _device.rumbleTriggers(lowFrequency, highFrequency, duration);
+		#else
+		return false;
+		#end
+	}
+	
+	/**
+	 * Returns whether the gamepad has a controllable LED.
+	 */
+	public function hasLED():Bool
+	{
+		#if FLX_GAMEINPUT_API
+		return _device != null && _device.hasLED();
 		#else
 		return false;
 		#end
