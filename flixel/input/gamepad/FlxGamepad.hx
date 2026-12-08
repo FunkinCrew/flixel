@@ -920,6 +920,21 @@ class FlxGamepad implements IFlxDestroyable
 	}
 	
 	/**
+	 * Start a trigger rumble effect.
+	 *
+	 * @param	lowFrequency  The intensity of the left trigger rumble motor
+	 * @param	highFrequency The intensity of the right trigger rumble motor
+	 * @param	duration      The length of the rumble effect in milliseconds
+	 */
+	public function rumbleTriggers(lowFrequency:Float, highFrequency:Float, duration:Int):Void
+	{
+		#if FLX_GAMEINPUT_API
+		if (_device != null)
+			_device.rumbleTriggers(lowFrequency, highFrequency, duration);
+		#end
+	}
+	
+	/**
 	 * Update the LED color.
 	 * 
 	 * @param color The intensity of the color.
