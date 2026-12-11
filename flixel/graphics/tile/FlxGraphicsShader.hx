@@ -31,6 +31,7 @@ class FlxGraphicsShader extends GraphicsShader
 		uniform bool hasTransform;  // TODO: Is this still needed? Apparently, yes!
 		uniform bool hasColorTransform;
 		uniform bool premultiplyAlpha;
+		uniform float renderScale;
 		vec4 flixel_sampleBitmap(sampler2D bitmap, vec2 coord)
 		{
 			vec4 color = texture2D(bitmap, coord);
@@ -76,4 +77,11 @@ class FlxGraphicsShader extends GraphicsShader
 	{
 		super();
 	}
+
+  override function __update():Void
+  {
+    renderScale.value[0] = flixel.FlxG.stage.stageWidth / flixel.FlxG.width;
+
+    super.__update();
+  }
 }
