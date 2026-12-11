@@ -963,21 +963,33 @@ class FlxGamepad implements IFlxDestroyable
 	}
 	
 	/**
-	 * Returns whether the gamepad has a controllable LED.
+	 * Returns whether the gamepad has an LED that has adjustable color.
 	 */
-	public function hasLED():Bool
+	public function hasRGBLED():Bool
 	{
 		#if FLX_GAMEINPUT_API
-		return _device != null && _device.hasLED();
+		return _device != null && _device.hasRGBLED();
 		#else
 		return false;
 		#end
 	}
 	
 	/**
-	 * Update the LED color.
-	 * 
-	 * @param color The intensity of the color.
+	 * Returns whether the gamepad has an LED that has adjustable brightness.
+	 */
+	public function hasMonoLED():Bool
+	{
+		#if FLX_GAMEINPUT_API
+		return _device != null && _device.hasMonoLED();
+		#else
+		return false;
+		#end
+	}
+	
+	/**
+	 * Update the LED color or brightness.
+	 *
+	 * @param color The color or brightness.
 	 * @return Whether it was successful or not
 	 */
 	public function setLED(color:FlxColor):Bool
