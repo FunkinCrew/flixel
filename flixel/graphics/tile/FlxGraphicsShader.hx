@@ -80,7 +80,8 @@ class FlxGraphicsShader extends GraphicsShader
 
   override function __update():Void
   {
-    renderScale.value[0] = flixel.FlxG.stage.stageWidth / flixel.FlxG.width;
+		if (renderScale != null &&  flixel.FlxG.stage != null)
+	    renderScale.value[0] = flixel.FlxG.stage.stageWidth / flixel.FlxG.width;
 
     super.__update();
   }
