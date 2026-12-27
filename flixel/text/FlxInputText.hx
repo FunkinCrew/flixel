@@ -1243,19 +1243,19 @@ class FlxInputText extends FlxText implements IFlxInputText
 			case COPY:
 				if (_caretIndex != _selectionIndex && !passwordMode)
 				{
-					Clipboard.text = text.substring(_caretIndex, _selectionIndex);
+					Clipboard.setText(text.substring(_caretIndex, _selectionIndex));
 				}
 			case CUT:
 				if (editable && _caretIndex != _selectionIndex && !passwordMode)
 				{
-					Clipboard.text = text.substring(_caretIndex, _selectionIndex);
+					Clipboard.setText(text.substring(_caretIndex, _selectionIndex));
 					
 					replaceSelectedText("");
 				}
 			case PASTE:
-				if (editable && Clipboard.text != null)
+				if (editable && Clipboard.hasText())
 				{
-					addText(Clipboard.text);
+					addText(Clipboard.getText());
 				}
 			case SELECT_ALL:
 				_selectionIndex = 0;
