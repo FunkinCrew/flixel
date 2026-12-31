@@ -1,7 +1,7 @@
 package flixel.system.debug.watch;
 
 #if polymod
-import polymod.hscript._internal.Expr;
+import polymod.hscript._internal.types.Expr;
 #elseif hscript
 import hscript.Expr;
 #end

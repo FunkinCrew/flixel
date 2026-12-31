@@ -8,9 +8,9 @@ using flixel.util.FlxArrayUtil;
 using StringTools;
 
 #if polymod
-import polymod.hscript._internal.Expr;
-import polymod.hscript._internal.Parser;
-import polymod.hscript._internal.Interp as HScriptInterp;
+import polymod.hscript._internal.backend.Interp as HScriptInterp;
+import polymod.hscript._internal.backend.Parser;
+import polymod.hscript._internal.types.Expr;
 #elseif hscript
 import hscript.Expr;
 import hscript.Parser;
